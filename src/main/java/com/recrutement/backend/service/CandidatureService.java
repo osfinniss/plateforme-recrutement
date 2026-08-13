@@ -84,4 +84,41 @@ public class CandidatureService {
                 candidature.getDateCandidature()
         );
     }
+    public List<CandidatureResponse> recupererCandidaturesDuCandidat(Long candidatId) {
+
+        User candidat = userRepository.findById(candidatId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Candidat introuvable")
+                );
+
+        if (candidat.getRole() != Role.CANDIDAT) {
+            throw new IllegalArgumentException(
+                    "Cet utilisateur n'est pas un candidat"
+            );
+        }
+
+        return candidatureRepository.findByCandidatId(candidatId)
+                .stream()
+                .map(this::convertirEnResponse)
+                .toList();
+    }
+
+    public List<CandidatureResponse> recupererCandidaturesDuRecruteur(Long recruteurId) {
+
+        User recruteur = userRepository.findById(recruteurId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Recruteur introuvable")
+                );
+
+        if (recruteur.getRole() != Role.RECRUTEUR) {
+            throw new IllegalArgumentException(
+                    "Cet utilisateur n'est pas un recruteur"
+            );
+        }
+
+        return candidatureRepository.findByOffreRecruteurId(recruteurId)
+                .stream()
+                .map(this::convertirEnResponse)
+                .toList();
+    }
 }

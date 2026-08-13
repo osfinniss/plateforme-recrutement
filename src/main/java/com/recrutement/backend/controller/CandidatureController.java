@@ -30,4 +30,19 @@ public class CandidatureController {
     public List<CandidatureResponse> recupererToutesLesCandidatures() {
         return candidatureService.recupererToutesLesCandidatures();
     }
+
+    @GetMapping("/candidat/{candidatId}")
+    public List<CandidatureResponse> recupererCandidaturesDuCandidat(
+            @PathVariable Long candidatId
+    ) {
+        return candidatureService.recupererCandidaturesDuCandidat(candidatId);
+    }
+
+    @GetMapping("/recruteur/{recruteurId}")
+    public List<CandidatureResponse> recupererCandidaturesDuRecruteur(
+            @PathVariable Long recruteurId
+    ) {
+        return candidatureService.recupererCandidaturesDuRecruteur(recruteurId);
+    }
+
 }
